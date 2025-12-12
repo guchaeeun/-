@@ -1,0 +1,94 @@
+DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Playlist - 상황별 노래 추천</title>
+
+    <!-- Pretendard CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css">
+
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-top: 40px;
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: #D8A8B8;
+        }
+
+        p.subtitle {
+            color: #aaaaaa;
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+
+        .button-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 600px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        button {
+            background-color: #D8A8B8;
+            border: none;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c2c2c;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(216, 168, 184, 0.2);
+        }
+
+        button:hover {
+            background-color: #ebd4de;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(216, 168, 184, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #result-container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .song-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+            transition: transform 0.2s;
+        }
+
+        .song-card:hover {
